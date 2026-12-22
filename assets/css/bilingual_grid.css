@@ -49,23 +49,21 @@
 .bilingual_grid.is-following {
   scroll-snap-type: none;
 }
-.bilingual_grid .bilingual_grid_eng_slide_note {
-    display: none;
-    line-height: 3rem;
-    justify-self: left;
+.bilingual_grid .bilingual_grid_eng_slide_note, .bilingual_grid .bilingual_grid_fr_slide_note {
+    display: grid;
+    width: 100%;
+    height: 4rem;
+    overflow-wrap: anywhere;
     font-size: 0.8rem;
-    @media screen and (max-width: 1000px) {
-        display: block;
+
+    @media screen and (min-width: 1000px) {
+        display: none;
     }
+
+    text-align: left;
 }
 .bilingual_grid .bilingual_grid_fr_slide_note {
-    display: none;
-    line-height: 3rem;
-    justify-self: right;
-    font-size: 0.8rem;
-    @media screen and (max-width: 1000px) {
-        display: block;
-    }
+    text-align: right;
 }
 @media screen and (min-width: 1000px) {
     .bilingual_grid.bilingual_grid_auto {
