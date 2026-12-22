@@ -31,9 +31,9 @@
 .bilingual_grid .bilingual_grid_container .language_container {
     overflow: hidden;
     
-    display: hidden;
-    @media screen and (max-width: 1000px) {
-        display: visible;
+    display: none;
+    @media screen and (min-width: 1000px) {
+        display: block;
     }
 }
 .bilingual_grid.is-dragging {
@@ -50,10 +50,10 @@
   scroll-snap-type: none;
 }
 .bilingual_grid .bilingual_grid_eng_slide_note, .bilingual_grid .bilingual_grid_fr_slide_note {
-    display: grid;
+    display: inline-block;
     width: 100%;
-    height: 4rem;
-    overflow-wrap: anywhere;
+    margin-bottom: 1rem;
+    overflow: hidden;
     font-size: 0.8rem;
 
     @media screen and (min-width: 1000px) {
