@@ -1,1 +1,964 @@
 <!DOCTYPE html>
+<html>
+
+    <head>
+        <script>
+            var nav = performance.getEntriesByType('navigation')[0];
+            if (nav && nav.type === 'back_forward') {
+                sessionStorage.setItem('transition-pending', '1');
+            }
+            if (!sessionStorage.getItem('transition-seen')) {
+                sessionStorage.setItem('transition-pending', '1');
+                sessionStorage.setItem('transition-seen', '1');
+            }
+            if (sessionStorage.getItem('transition-pending')) {
+                document.documentElement.classList.add('t-pending');
+            }
+        </script>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Milan Cavelier</title>
+        <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+        <link rel="stylesheet" href="assets/css/transition.css">
+        <link rel="stylesheet" href="assets/css/text.css">
+        <link rel="stylesheet" href="assets/css/general.css">
+        <link rel="stylesheet" href="assets/css/bar.css">
+        <link rel="stylesheet" href="assets/css/footer.css">
+
+        <link rel="stylesheet" href="assets/css/scrolling_text.css">
+        <link rel="stylesheet" href="assets/css/scrolling_imgs.css">
+        <link rel="stylesheet" href="assets/css/bilingual_grid.css">
+        <link rel="stylesheet" href="assets/css/illustration_grid.css">
+        <link rel="stylesheet" href="assets/css/big_button.css">
+
+        <link rel="stylesheet" href="assets/css/thumbnail.css">
+        <link rel="stylesheet" href="assets/css/thumbnail_audio_controller.css">
+        <link rel="stylesheet" href="assets/css/thumbnail_timeline_controller.css">
+        <link rel="stylesheet" href="assets/css/info_container.css">
+
+        <link rel="stylesheet" href="assets/css/presentation_intro_grid.css">
+        <link rel="stylesheet" href="assets/css/skills_map.css">
+        <link rel="stylesheet" href="assets/css/reminder.css">
+    </head>
+
+    <body>
+
+
+        <div id="transition" aria-hidden="true">
+            <video id="t-intro" muted playsinline preload="auto" disableremoteplayback>
+                <source data-t-pc="assets/img/animation/intro.webm" data-t-mobile="assets/img/animation/intro_mobile.webm" data-browser="others" type="video/webm">
+                <source data-t-pc="assets/img/animation/intro.mov" data-t-mobile="assets/img/animation/intro_mobile.mov" data-browser="safari" type='video/quicktime; codecs="hvc1"'>
+            </video>
+            <video id="t-loop" muted playsinline preload="auto" loop disableremoteplayback>
+                <source data-t-pc="assets/img/animation/loop.webm" data-t-mobile="assets/img/animation/loop_mobile.webm" data-browser="others" type="video/webm">
+                <source data-t-pc="assets/img/animation/loop.mov" data-t-mobile="assets/img/animation/loop_mobile.mov" data-browser="safari" type='video/quicktime; codecs="hvc1"'>
+            </video>
+            <video id="t-outro" muted playsinline preload="auto" disableremoteplayback>
+                <source data-t-pc="assets/img/animation/outro.webm" data-t-mobile="assets/img/animation/outro_mobile.webm" data-browser="others" type="video/webm">
+                <source data-t-pc="assets/img/animation/outro.mov" data-t-mobile="assets/img/animation/outro_mobile.mov" data-browser="safari" type='video/quicktime; codecs="hvc1"'>
+            </video>
+        </div>
+
+        <script src="assets/js/transition.js"></script>
+
+        <div class="bar hideable" onclick="window.location.href='index.html'">
+
+            <div class="title">
+                <div class="scrolling_text">
+
+                    <div class="scrolling_text_loop">
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                    </div>
+                    
+                    <div class="scrolling_text_loop">
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="thumbnail_controllers_container">
+            <div class="thumbnail_audio_controller hideable">
+                <div class="thumbnail_audio_controller_grid">
+                    <img src="assets/img/audio_icon.svg">
+                    <div class="controller"><div></div></div>
+                </div>
+            </div>
+            <div class="thumbnail_timeline_controller hideable">
+                <div></div>
+            </div>
+        </div>
+
+        <div class="main">
+
+            <div class="thumbnail_box_grid" style="margin-bottom: 20vh;">
+
+                <video class="thumbnail_preview" autoplay muted loop playsinline preload="auto">
+                    <source data-src="assets/img/thumbnail/showreel_preview.webm" data-browser="others" type="video/webm">
+                    <source data-src="assets/img/thumbnail/showreel_preview.mp4" data-browser="safari" type="video/mp4">
+                </video>
+
+                <div class="thumbnail_button_container page_content" style="margin-top: 140px; margin-bottom: 40px;">
+
+                    <button type="button hideable" class="thumbnail_button" id="hide" aria-expanded="false">
+                        <video class="play_icon hideable" autoplay muted loop playsinline>
+                            <source data-src="assets/img/thumbnail/play_icon.webm" data-browser="others" type="video/webm">
+                            <source data-src="assets/img/thumbnail/play_icon.mov" data-browser="safari" type="video/mov; codecs=hvc1">
+                        </video>
+                        <video class="thumbnail_video sync_thumbnail_preview" loop playsinline preload="auto">
+                            <source data-src="assets/img/thumbnail/showreel_video.webm" data-browser="others" type="video/webm">
+                            <source data-src="assets/img/thumbnail/showreel_video.mp4" data-browser="safari" type="video/mp4">
+                        </video> 
+                    </button>
+
+                    <div class="thumbnail_note text hideable" id="text_shadow1" style="margin-top: 5px;">
+                        <div class="scrolling_text" style="margin-bottom: 15px;">            
+                            <div class="scrolling_text_loop">
+                                <a>Tap again to stop the video</a>
+                                <a>Clique encore pour arrêter la vidéo</a>
+                                <a>Tap again to stop the video</a>
+                                <a>Clique encore pour arrêter la vidéo</a>
+                                <a>Tap again to stop the video</a>
+                                <a>Clique encore pour arrêter la vidéo</a>
+                            </div>
+
+                            <div class="scrolling_text_loop">
+                                <a>Tap again to stop the video</a>
+                                <a>Clique encore pour arrêter la vidéo</a>
+                                <a>Tap again to stop the video</a>
+                                <a>Clique encore pour arrêter la vidéo</a>
+                                <a>Tap again to stop the video</a>
+                                <a>Clique encore pour arrêter la vidéo</a>
+                            </div>
+                        </div>
+                        <div class="info_container text">
+                            <a class="info_container_link" href="https://youtu.be/blablabla">https://youtu.be/blablabla</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="title main_title gradient_background" id="text_shadow1">
+                    <div class="page_content">
+                        Showreel:<br>
+                        What I am capable of,<br>
+                        Ce que je sais faire.<br>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="page_content text">
+
+                <div class="presentation_intro" style="margin-bottom: 150px;">
+                    <div class="bilingual_grid" style="color: var(--color2);">
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_eng_slide_note">slide&nbsp;à&nbsp;droite&nbsp;pour&nbsp;lire&nbsp;en&nbsp;français&nbsp;→</div>
+                        </div>
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_fr_slide_note">←&nbsp;slide&nbsp;to&nbsp;the&nbsp;left&nbsp;to&nbsp;read&nbsp;in&nbsp;english</div>
+                        </div>
+                    </div>
+
+                    <div class="bilingual_grid bilingual_grid_auto title" style="margin-bottom: 15px; text-align: left;">
+                        <div class="bilingual_grid_container">
+                            Wether you need to…
+                        </div>
+                        <div class="bilingual_grid_container">
+                            Que vous ayez besoin de…
+                        </div>
+                    </div>
+
+                    <div class="presentation_intro_grid">
+                        <div class="bilingual_grid bilingual_grid_auto" style="background-color: var(--color1); color: var(--bgcolor1);">
+                            <div class="bilingual_grid_container">
+                                <div class="title xsmall_window_title" style="color: var(--bgcolor1);">
+                                    Communicate
+                                </div>
+                                <div class="xsmall_window_text" style="padding: 5%;">
+                                    on your brand,<br> on your services,<br> on your event…
+                                </div>
+                            </div>
+
+                            <div class="bilingual_grid_container">
+                                <div class="title xsmall_window_title" style="color: var(--bgcolor1);">
+                                    Communiquer
+                                </div>
+                                <div class="xsmall_window_text" style="padding: 5%;">
+                                    sur votre marque,<br> sur vos services,<br> votre évènement…
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bilingual_grid bilingual_grid_auto" style="background-color: var(--color1); color: var(--bgcolor1);">
+                            <div class="bilingual_grid_container">
+                                <div class="title xsmall_window_title" style="color: var(--bgcolor1);">
+                                    Produce
+                                </div>
+                                <div class="xsmall_window_text" style="padding: 5%;">
+                                    a music video,<br> a movie,<br> an animation…
+                                </div>
+                            </div>
+                            
+                            <div class="bilingual_grid_container">
+                                <div class="title xsmall_window_title" style="color: var(--bgcolor1);">
+                                    Produire
+                                </div>
+                                <div class="xsmall_window_text" style="padding: 5%;">
+                                    un clip,<br> un film,<br> une animation…
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bilingual_grid bilingual_grid_auto" style="background-color: var(--color1); color: var(--bgcolor1);">
+                            <div class="bilingual_grid_container">
+                                <div class="title xsmall_window_title" style="color: var(--bgcolor1);">
+                                    Develop
+                                </div>
+                                <div class="xsmall_window_text" style="padding: 5%;">
+                                    a website,<br> a software,<br> a game…
+                                </div>
+                            </div>
+                            
+                            <div class="bilingual_grid_container">
+                                <div class="title xsmall_window_title"  style="color: var(--bgcolor1);">
+                                    Développer
+                                </div>
+                                <div class="xsmall_window_text" style="padding: 5%;">
+                                    un site web,<br> un logiciel,<br> un jeu…
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bilingual_grid bilingual_grid_auto title" style="margin-bottom: 15px; text-align: right;">
+                        <div class="bilingual_grid_container">
+                            My skills can be useful to you.
+                        </div>
+                        <div class="bilingual_grid_container">
+                            Mes compétences peuvent vous servir.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project_list_button_container" style="width: 100%; margin-bottom: 150px;">
+                    <button class="big_button" onclick="window.location.href='pages/project_list.html'">
+                        <video class="click_icon" autoplay muted loop playsinline>
+                            <source data-src="assets/img/click_icon.webm" data-browser="others" type="video/webm">
+                            <source data-src="assets/img/click_icon.mov" data-browser="safari" type="video/mov; codecs=hvc1">
+                        </video>
+                        <div class="big_button_title title">
+
+                            <div class="scrolling_text">
+
+                                <div class="scrolling_text_loop">
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                </div>
+
+                                <div class="scrolling_text_loop">
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                    <a>PROJECTS</a>
+                                    <a>PROJETS</a>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <hr style="margin-bottom: 30vh;">
+
+                <div class="presentation_skills" style="margin-bottom: 200px;">
+                    <div class="bilingual_grid bilingual_grid_auto title medium_title" style="margin-bottom: 30px;">
+                        <div class="bilingual_grid_container">
+                            My skills on a map
+                        </div>
+                        <div class="bilingual_grid_container">
+                            Mes compétences, cartographiées
+                        </div>
+                    </div>
+
+                    <div id="skills_map" class="tw" style="margin-bottom: 60px;"></div>
+                    <script>
+                        const skills = [
+                            { name: "CGI",              size: 30 },
+                            { name: "Motion Design",    size: 23 },
+                            { name: "Video Editing",    size: 22 },
+                            { name: "Graphic Design",   size: 17 },
+                            { name: "Coding",           size: 8 }
+                        ];
+                    </script>
+
+                    <div class="tools_container" style="margin-bottom: 60px; width: 100%; overflow: hidden;">
+
+                        <div class="title small_title" style="color: var(--color1); margin-bottom: 15px;">
+                            <div class="scrolling_text">
+
+                                <div class="scrolling_text_loop">
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                </div>
+
+                                <div class="scrolling_text_loop">
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                    <a>used tools</a><div style="width: 4rem;"></div>
+                                    <a>outils employés</a><div style="width: 4rem;"></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="scrolling_imgs_wrappper" style="color: var(--color2);">
+                            <div class="scrolling_imgs">
+
+                                <div class="scrolling_imgs_loop">
+                                    <div><img src="assets/img/tools/blender.svg"><a>Blender</a></div>
+                                    <div><img src="assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                    <div><img src="assets/img/tools/premiere_pro.svg"><a>Premiere Pro</a></div>
+                                    <div><img src="assets/img/tools/photoshop.svg"><a>Photoshop</a></div>
+                                    <div><img src="assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                    <div><img src="assets/img/tools/indesign.svg"><a>InDesign</a></div>
+                                    <div><img src="assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                    <div><img src="assets/img/tools/unreal_engine.svg"><a>Unreal Engine</a></div>
+                                    <div><img src="assets/img/tools/rust.svg"><a>Rust</a></div>
+                                    <div><img src="assets/img/tools/python.svg"><a>Python</a></div>
+                                    <div><img src="assets/img/tools/html.svg"><a>html</a></div>
+                                </div>
+
+                                <div class="scrolling_imgs_loop">
+                                    <div><img src="assets/img/tools/blender.svg"><a>Blender</a></div>
+                                    <div><img src="assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                    <div><img src="assets/img/tools/premiere_pro.svg"><a>Premiere Pro</a></div>
+                                    <div><img src="assets/img/tools/photoshop.svg"><a>Photoshop</a></div>
+                                    <div><img src="assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                    <div><img src="assets/img/tools/indesign.svg"><a>InDesign</a></div>
+                                    <div><img src="assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                    <div><img src="assets/img/tools/unreal_engine.svg"><a>Unreal Engine</a></div>
+                                    <div><img src="assets/img/tools/rust.svg"><a>Rust</a></div>
+                                    <div><img src="assets/img/tools/python.svg"><a>Python</a></div>
+                                    <div><img src="assets/img/tools/html.svg"><a>html</a></div>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div class="bilingual_grid" style="color: var(--color2);">
+
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_eng_slide_note">slide&nbsp;à&nbsp;droite&nbsp;pour&nbsp;lire&nbsp;en&nbsp;français&nbsp;→</div>
+                            <div class="language_container">
+                                <div class="scrolling_text">
+                                    
+                                    <div class="scrolling_text_loop">
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                    </div>
+
+                                    <div class="scrolling_text_loop">
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div style="text-align: justify;">
+                                My workflows can vary depending on the requirements. I can work just as comfortably with the Adobe suite as with open-source tools, whether for photo/video editing, compositing… I am also accustomed to optimising my creative processes procedurally: by using node-based development tools (e.g. Geometry Nodes or Blender's Shader Editor), or by coding algorithmic tools (e.g. in Python or Rust). I am also proficient in more standardised, stable and predictable workflows (with fewer, or even no, procedural tools), which can facilitate compatibility across different platforms and software in collaborative working environments.
+                            </div>
+                        </div>
+
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_fr_slide_note">←&nbsp;slide&nbsp;to&nbsp;the&nbsp;left&nbsp;to&nbsp;read&nbsp;in&nbsp;english</div>
+                            <div class="language_container">
+                                <div class="scrolling_text">
+                                    
+                                    <div class="scrolling_text_loop">
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                    </div>
+
+                                    <div class="scrolling_text_loop">
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div style="text-align: justify;">
+                                Mes workflows peuvent varier en fonction des besoins. Je peux autant travailler avec la suite Adobe qu'avec des outils open-source, que ce soit pour du montage photo/vidéo, de la composition… J'ai également l'habitude que d'optimiser mes processus de création procéduralement : en utilisant des outils de développement "Nodes" (ex: Geometry Nodes, ou Shader Editor de Blender), ou bien en codant des outils algorithmiques (ex: en Python, ou en Rust). Je maitrîse également bien les workflows plus standardisés, plus stables et plus prévisibles (avec moins voire pas d'outils procéduraux) ce qui peut faciliter la compatibilité entre différents supports dans des contextes de travaux collectifs.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="presentation_background" style="margin-bottom: 150px; color: var(--color2);">
+                    <div class="bilingual_grid bilingual_grid_auto title medium_title" style="margin-bottom: 30px;">
+                        <div class="bilingual_grid_container">
+                            My background
+                        </div>
+                        <div class="bilingual_grid_container">
+                            Mon parcours
+                        </div>
+                    </div>
+                    
+                    <div class="bilingual_grid" style="margin-bottom: 70px;">
+
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_eng_slide_note">slide&nbsp;à&nbsp;droite&nbsp;pour&nbsp;lire&nbsp;en&nbsp;français&nbsp;→</div>
+                            <div class="language_container">
+                                <div class="scrolling_text">
+                                    
+                                    <div class="scrolling_text_loop">
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                    </div>
+
+                                    <div class="scrolling_text_loop">
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div style="text-align: justify;">
+                                CGI, development, 3D animation, communication… CGI, coding, motion design, publishing… CGI, VFX, graphic design… CGI, photo editing or even video editing… <br> So many terms that sometimes, but not always, mean the same thing. Yet, each of them very quickly acquired (from my perspective as a child, then as a teenager) its own meaning. They all represented passions, or rather a single passion: creating, and more specifically, creating digitally. This passion very quickly turned into an obsession… Creating digitally became less and less of a hobby and increasingly a true calling.
+                            </div>
+                        </div>
+
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_fr_slide_note">←&nbsp;slide&nbsp;to&nbsp;the&nbsp;left&nbsp;to&nbsp;read&nbsp;in&nbsp;english</div>
+                            <div class="language_container">
+                                <div class="scrolling_text">
+                                    
+                                    <div class="scrolling_text_loop">
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                    </div>
+
+                                    <div class="scrolling_text_loop">
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div style="text-align: justify;">
+                                Image de synthèse, développement, animation 3D, communication… Image de synthèse, code, motion design, édition… Image de synthèse, VFX, design graphique… CGI (soit image de synthèse en anglais), montage photo ou bien vidéo… Que de termes qui veulent parfois, mais pas toujours, dire la même chose. Pourtant, chacun d'entre eux a très vite eu (depuis mon regard d'enfant, puis d'adolescent) un sens propre. Tous représentaient des passions, ou plutôt une passion : celle de créer, et ce numériquement pour être précis. Cette passion a très vite tourné à l'obsession… Créer numériquement était de moins en moins un passe-temps et de plus en plus une véritable consécration.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div style="margin-bottom: 90px;">
+                        <div class="bilingual_grid bilingual_grid_auto title small_title">
+                            <div class="bilingual_grid_container" style="text-align: right;">
+                                Childhood
+                            </div>
+                            <div class="bilingual_grid_container" style="text-align: right;">
+                                Enfance
+                            </div>
+                        </div>
+                        <div class="illustration_grid">
+                            <img src="assets/img/presentation_icons/1.png">
+                            <div class="bilingual_grid" style="color: var(--color2);">
+                                <div class="bilingual_grid_container">
+                                    <div class="bilingual_grid_eng_slide_note">slide&nbsp;à&nbsp;droite&nbsp;pour&nbsp;lire&nbsp;en&nbsp;français&nbsp;→</div>
+                                </div>
+                                <div class="bilingual_grid_container">
+                                    <div class="bilingual_grid_fr_slide_note">←&nbsp;slide&nbsp;to&nbsp;the&nbsp;left&nbsp;to&nbsp;read&nbsp;in&nbsp;english</div>
+                                </div>
+                            </div>
+                            <div class="bilingual_grid">
+
+                                <div class="bilingual_grid_container">
+                                    <div style="text-align: justify;">
+                                        Having had access to a computer from a very (very) young age, spending all of my free time on it quickly became second nature. A very large part of that time was devoted to my own self-taught education. The more I learned, the more I understood, the more I was able to create, at least from a technical standpoint. Having "learned how to learn on my own" remains, to this day, one of my greatest strengths. Nevertheless, this autonomy, which was primarily technical, was not enough for me. Being generally passionate about design, production… delving deeper into the theory of applied arts (and art more broadly) seemed necessary…
+                                    </div>
+                                </div>
+
+                                <div class="bilingual_grid_container">
+                                    <div style="text-align: justify;">
+                                        Ayant eu accès très (très) tôt à un ordinateur, passer l'entièreté de mon temps libre dessus est vite devenu évident. Une très grande partie de ce temps a été investie dans ma formation, en autodidacte. Plus j'apprenais, plus je comprenais, plus je pouvais créer, du moins sur un plan technique. Avoir "appris à apprendre tout seul" fait encore partie, à ce jour, de mes plus grands atouts. Néanmoins, cette autonomie avant tout technique ne me suffisait pas, et étant globalement passionné par la conception, la production… approfondir la théorie des arts appliqués (et de l'art plus généralement) me semblait nécessaire…
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 90px;">
+                        <div class="bilingual_grid bilingual_grid_auto title small_title">
+                            <div class="bilingual_grid_container" style="text-align: right;">
+                                Design High School
+                            </div>
+                            <div class="bilingual_grid_container" style="text-align: right;">
+                                Bac STD2A
+                            </div>
+                        </div>
+                        <div class="illustration_grid">
+                            <img src="assets/img/presentation_icons/2.png">
+                            <div class="bilingual_grid" style="color: var(--color2);">
+                                <div class="bilingual_grid_container">
+                                    <div class="bilingual_grid_eng_slide_note">slide&nbsp;à&nbsp;droite&nbsp;pour&nbsp;lire&nbsp;en&nbsp;français&nbsp;→</div>
+                                </div>
+                                <div class="bilingual_grid_container">
+                                    <div class="bilingual_grid_fr_slide_note">←&nbsp;slide&nbsp;to&nbsp;the&nbsp;left&nbsp;to&nbsp;read&nbsp;in&nbsp;english</div>
+                                </div>
+                            </div>
+                            <div class="bilingual_grid">
+
+                                <div class="bilingual_grid_container">
+                                    <div style="text-align: justify;">
+                                        That is why, in 2020, I chose to join a general and technological high school programme specialising in applied arts (commonly known as the STD2A baccalaureate) at Lycée Raymond Loewy. There, I learned the fundamental concepts of design, its major milestones and its pioneers… Learning so much from a theoretical perspective truly revolutionised the way I perceived the world. With this fresh perspective, I then wanted to resume my technical specialisation in digital creation, this time through a path with greater institutional recognition than self-teaching.
+                                    </div>
+                                </div>
+
+                                <div class="bilingual_grid_container">
+                                    <div style="text-align: justify;">
+                                        C'est pourquoi je fis le choix d'intégrer, en 2020, une promotion générale et technologique spécialisée dans les arts appliqués (communément appelée bac STD2A) au lycée Raymond Loewy. J'y appris les grands concepts du design, ses grandes dates et ses pionniers… En apprendre autant théoriquement révolutionna véritablement ma manière de concevoir le monde. C'est avec un regard neuf que je voulus alors reprendre ma spécialisation technique dans le numérique, et ce à travers une voie plus reconnue institutionnellement que l'autodidactisme, ce coup-ci.
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="bilingual_grid bilingual_grid_auto title small_title">
+                            <div class="bilingual_grid_container" style="text-align: right;">
+                                Digital Design Diploma
+                            </div>
+                            <div class="bilingual_grid_container" style="text-align: right;">
+                                DNMADE Numérique
+                            </div>
+                        </div>
+                        <div class="illustration_grid">
+                            <img src="assets/img/presentation_icons/3.png">
+                            <div class="bilingual_grid" style="color: var(--color2);">
+                                <div class="bilingual_grid_container">
+                                    <div class="bilingual_grid_eng_slide_note">slide&nbsp;à&nbsp;droite&nbsp;pour&nbsp;lire&nbsp;en&nbsp;français&nbsp;→</div>
+                                </div>
+                                <div class="bilingual_grid_container">
+                                    <div class="bilingual_grid_fr_slide_note">←&nbsp;slide&nbsp;to&nbsp;the&nbsp;left&nbsp;to&nbsp;read&nbsp;in&nbsp;english</div>
+                                </div>
+                            </div>
+                            <div class="bilingual_grid">
+
+                                <div class="bilingual_grid_container">
+                                    <div style="text-align: justify;">
+                                        It was at Lycée Saint-Géraud, in the DNMADe Digital Design programme, that I decided to continue my academic journey. This three-year post-secondary course specialised in "Digital Imaging and Storytelling", which taught me a great deal more from a technical perspective: animation, 2D or 3D motion design… with impactful compositions, whether for a social media post or a YouTube video… Website creation, or even 3D printing… and so on, and so on, and so on… It was also during this course that the cornerstone of my expertise, autonomy, finally took shape. The third year, alongside the writing of a dissertation and the completion of an additional project, naturally came with higher expectations on an individual level than usual: it was no longer simply a matter of technically reproducing what we had learned, but also of putting it into context, questioning it, and perhaps even setting it aside at times in order to keep growing. It was on this occasion that I was able to fully test my exploratory abilities: constant and diverse research, efficient technical learning… "Nothing could stop me", not even what had seemed insurmountable to me just a short while before. It was through experiences like these that I was able to keep developing specific skills such as coding and web development… skills which, to this day, constantly allow me to better understand the digital world around us, as well as to gain greater control over the digital creations I produce myself, on my own scale.
+                                    </div>
+                                </div>
+
+                                <div class="bilingual_grid_container">
+                                    <div style="text-align: justify;">
+                                        C'est au lycée Saint-Géraud, en DNMADe Numérique que je décide de continuer mon parcours scolaire. Cette formation post-bac de 3 ans avait pour spécialité l'"image numérique et la narration", ce qui m'apporta encore beaucoup sur le plan technique : animation, motion design en 2D ou en 3D… avec une composition percutante, pour un post sur les réseaux ou un clip YouTube… la création de site web, ou même l'impression 3D… et cetera, et cetera, et cetera… C'est aussi dans cette formation que la pierre angulaire de mon savoir-faire, l'autonomie, finit de se façonner. La 3e année, accompagnée de l'écriture d'un mémoire et de la réalisation d'un projet annexe, a des attentes évidemment plus exigeantes sur le plan individuel que d'habitude : il ne suffit catégoriquement plus de reproduire techniquement ce que l'on a appris, mais il faut aussi le contextualiser, le remettre en question, et peut-être même le mettre parfois de côté pour continuer de s'accomplir. C'est à cette occasion que je pus pleinement tester mes capacités exploratoires : veille constante et diversifiée, apprentissages techniques efficaces… "Rien ne pouvait m'arrêter", pas même ce qui me semblait quelques temps auparavant insurmontable. C'est à ce type d'occasion que je pus continuer de développer des compétences précises comme le code, le développement web… qui, à ce jour, me permettent sans cesse de mieux comprendre le numérique qui nous entoure, ainsi que de mieux maîtriser le numérique que je crée moi-même, à mon échelle.
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin-bottom: 20vh;">
+
+                <div class="reminder_container" style="margin-bottom: 20vh;">
+                    <div class="reminder_container_title title">
+                        <div class="bilingual_grid bilingual_grid_auto">
+                            <div class="bilingual_grid_container">If you managed to read this much about me… perhaps you should take a look at my projects ;)</div>
+                            <div class="bilingual_grid_container">Si tu es parvenu à en lire autant sur moi… tu devrais peut-être jetez un coup d'oeil à mes projets ;)</div>
+                        </div>
+                    </div>
+                    <div class="project_list_button_container">
+                        <button class="big_button" onclick="window.location.href='pages/project_list.html'">
+                            <video class="click_icon" autoplay muted loop playsinline>
+                                <source data-src="assets/img/click_icon.webm" data-browser="others" type="video/webm">
+                                <source data-src="assets/img/click_icon.mov" data-browser="safari" type="video/mov; codecs=hvc1">
+                            </video>
+                            <div class="big_button_title title">
+
+                                <div class="scrolling_text">
+
+                                    <div class="scrolling_text_loop">
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                    </div>
+
+                                    <div class="scrolling_text_loop">
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                        <a>PROJECTS</a>
+                                        <a>PROJETS</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        
+        <button class="footer_title text hideable" id="scroll_to_footer" type="button">
+
+            <div class="scrolling_text">
+
+                <div class="scrolling_text_loop">
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    
+                </div>
+
+                <div class="scrolling_text_loop">
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                </div>
+
+            </div>
+            
+        </button>
+
+        <footer>
+
+            <div class="footer_decoration text hideable" style="margin-top: 20px;">
+                <div class="scrolling_text">
+
+                    <div class="scrolling_text_loop">
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                    </div>
+
+                    <div class="scrolling_text_loop">
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="page_content text" style="margin-bottom: 60px;">
+
+                <div class="contact_grid" style="margin-top: 60px; margin-bottom: 60px;">
+                    <div>
+                        <p><a href="https://www.instagram.com/milancavelier" target="_blank" id="link" style="color: var(--bgcolor1);">Instagram<br>@milancavelier</a></p>
+                        <p><a href="https://www.linkedin.com/in/milan-cavelier-23b65329b" target="_blank" id="link" style="color: var(--bgcolor1);">Linked-In<br>milan-cavelier-23b65329b</a></p>
+                    </div>
+                    <div>
+                        <p><a href="mailto:milan.cavelier.pro@proton.me" target="_blank" id="link" style="color: var(--bgcolor1);">E-Mail<br>milan.cavelier.pro@proton.me</a></p>
+                        <p><a href="tel:+33612816868" target="_blank" id="link" style="color: var(--bgcolor1);">Phone number<br>06 12 81 68 68</a></p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; font-weight: lighter; font-size: 80%;"><a href="https://github.com/MilanCavelier/portfolio" target="_blank" id="link" style="color: var(--bgcolor1);">Website source code / Code source du site web</a></div>
+
+            </div>
+
+        </footer>
+
+
+    </body>
+
+    <script src="assets/js/footer.js"></script>
+    <script src="assets/js/media_chooser.js" defer></script>
+    <script src="assets/js/bilingual_grid.js"></script>
+    <script src="assets/js/thumbnail.js" defer></script>
+    <script src="assets/js/thumbnail_audio_controller.js"></script>
+    <script src="assets/js/thumbnail_timeline_controller.js"></script>
+    <script src="assets/js/skills_map.js"></script>
+</html>
