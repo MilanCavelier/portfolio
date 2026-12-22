@@ -43,6 +43,7 @@ body.hided .thumbnail_video {
     border-image-width: 1;
     border-image-slice: 2;
     border-image-repeat: round;
+    outline: 0;
     cursor: pointer;
 }
 body.hided .thumbnail_button {

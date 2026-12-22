@@ -16,6 +16,7 @@
     border-image-width: 1;
     border-image-slice: 2;
     border-image-repeat: round;
+    outline: 0;
     cursor: pointer;
 }
 .big_button .big_button_title {
