@@ -1,0 +1,39 @@
+.big_button {
+    position: relative;
+    display: flex;
+    margin: auto;
+    vertical-align: middle;
+    padding: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    color: var(--color1);
+    background-color: var(--bgcolor1);
+    border-width: thick;
+    border-style: dashed;
+    border-color: var(--color1);
+    border-image-source: url(../img/border.png);
+    border-image-width: 1;
+    border-image-slice: 2;
+    border-image-repeat: round;
+    cursor: pointer;
+}
+.big_button .big_button_title {
+    overflow: hidden;
+    z-index: 0;
+    height: auto;
+
+    width: 200px;
+    @media screen and (min-width: 2000px) {
+        width: 260px;
+    }
+    @media screen and (min-width: 2900px) {
+        width: 400px;
+    }
+}
+.big_button .click_icon {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+    transform: translate(-84px, 84px);
+}

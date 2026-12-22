@@ -1,0 +1,29 @@
+div.bar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color1);
+    z-index: 100;
+    cursor: pointer;
+
+    height: 3rem;
+    @media screen and (min-width: 2000px) {
+        height: 3.9rem;
+    }
+    @media screen and (min-width: 2900px) {
+        height: 6rem;
+    }
+}
+body.hided .bar {transform: translateY(-100%);}
+div.bar div {
+    color: var(--bgcolor1);
+
+    line-height: 3rem;
+    @media screen and (min-width: 2000px) {
+        line-height: 3.9rem;
+    }
+    @media screen and (min-width: 2900px) {
+        line-height: 6rem;
+    }
+}

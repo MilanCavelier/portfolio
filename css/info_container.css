@@ -1,0 +1,24 @@
+.info_container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: var(--color1);
+  font-size: 2rem;
+}
+.info_container_link {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color1);
+}
+.info_container_icon {
+  flex: none;
+  margin: 0 24px 0 8px;
+}
+.info_container_date {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
