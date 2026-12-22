@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <script>
+        if (!sessionStorage.getItem('transition-seen')) {
+            sessionStorage.setItem('transition-pending', '1');
+            sessionStorage.setItem('transition-seen', '1');
+        }
+        if (sessionStorage.getItem('transition-pending')) {
+            document.documentElement.classList.add('t-pending');
+        }
+        </script>
+        
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Milan Cavelier</title>
+        <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+
+        <link rel="stylesheet" href="../../assets/css/transition.css">
+        <link rel="stylesheet" href="../../assets/css/text.css">
+        <link rel="stylesheet" href="../../assets/css/general.css">
+        <link rel="stylesheet" href="../../assets/css/bar.css">
+        <link rel="stylesheet" href="../../assets/css/footer.css">
+
+        <link rel="stylesheet" href="../../assets/css/scrolling_text.css">
+        <link rel="stylesheet" href="../../assets/css/scrolling_imgs.css">
+        <link rel="stylesheet" href="../../assets/css/bilingual_grid.css">
+        <link rel="stylesheet" href="../../assets/css/back_button.css">
+
+        <link rel="stylesheet" href="../../assets/css/thumbnail.css">
+        <link rel="stylesheet" href="../../assets/css/info_container.css">
+
+        <link rel="stylesheet" href="../../assets/css/project_presentation_carousel.css">
+    </head>
+
+    <body>
+
+
+        <div id="transition" aria-hidden="true">
+            <video id="t-intro" muted playsinline preload="auto" disableremoteplayback>
+                <source data-t-pc="../../assets/img/animation/intro.webm" data-t-mobile="../../assets/img/animation/intro_mobile.webm" data-browser="others" type="video/webm">
+                <source data-t-pc="../../assets/img/animation/intro.mov" data-t-mobile="../../assets/img/animation/intro_mobile.mov" data-browser="safari" type='video/quicktime; codecs="hvc1"'>
+            </video>
+            <video id="t-loop" muted playsinline preload="auto" loop disableremoteplayback>
+                <source data-t-pc="../../assets/img/animation/loop.webm" data-t-mobile="../../assets/img/animation/loop_mobile.webm" data-browser="others" type="video/webm">
+                <source data-t-pc="../../assets/img/animation/loop.mov" data-t-mobile="../../assets/img/animation/loop_mobile.mov" data-browser="safari" type='video/quicktime; codecs="hvc1"'>
+            </video>
+            <video id="t-outro" muted playsinline preload="auto" disableremoteplayback>
+                <source data-t-pc="../../assets/img/animation/outro.webm" data-t-mobile="../../assets/img/animation/outro_mobile.webm" data-browser="others" type="video/webm">
+                <source data-t-pc="../../assets/img/animation/outro.mov" data-t-mobile="../../assets/img/animation/outro_mobile.mov" data-browser="safari" type='video/quicktime; codecs="hvc1"'>
+            </video>
+        </div>
+
+        <script src="../../assets/js/transition.js"></script>
+
+        <div class="bar hideable" onclick="window.location.href='../../index.html'">
+
+            <div class="title">
+                <div class="scrolling_text">
+
+                    <div class="scrolling_text_loop">
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                    </div>
+                    
+                    <div class="scrolling_text_loop">
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                        <a>Portfolio 2027</a>
+                        <a>Milan Cavelier</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    
+        <button class="back_link" onclick="window.location.href='../project_list.html'">
+            <video class="back_icon" autoplay muted loop playsinline>
+                <source data-src="../../assets/img/back_icon.webm" data-browser="others" type="video/webm">
+                <source data-src="../../assets/img/back_icon.mov" data-browser="safari" type="video/mov; codecs=hvc1">
+            </video>
+        </button>
+
+        <div class="main">
+
+            <div class="thumbnail_box_grid">
+
+                <video class="thumbnail_preview" autoplay muted loop playsinline draggable="false" onclick="" preload="auto">
+                    <source data-src="../../assets/img/projects/project_010/background.webm" data-browser="others" type="video/webm">
+                    <source data-src="../../assets/img/projects/project_010/background.mp4" data-browser="safari" type="video/mp4">
+                </video>
+
+                <div class="gradient_background">
+
+                    <div class="title page_content main_title" id="text_shadow1" style="text-align: center; margin-top: 200px; margin-bottom: 100px;">
+                        "Pub" pour une recherche de stages
+                    </div>
+
+                    <div class="carrousel_container text" id="text_shadow1" style="display: grid; columns: 1;">
+
+                        <div class="project_presentation_carousel_note">
+                            <div class="scrolling_text">
+
+                                <div class="scrolling_text_loop">
+                                    <a>← slide from left to right to navigate →</a>
+                                    <a>← slide de gauche à droite pour naviguer →</a>
+                                    <a>← slide from left to right to navigate →</a>
+                                    <a>← slide de gauche à droite pour naviguer →</a>
+                                    <a>← slide from left to right to navigate →</a>
+                                    <a>← slide de gauche à droite pour naviguer →</a>
+                                </div>
+
+                                <div class="scrolling_text_loop">
+                                    <a>← slide from left to right to navigate →</a>
+                                    <a>← slide de gauche à droite pour naviguer →</a>
+                                    <a>← slide from left to right to navigate →</a>
+                                    <a>← slide de gauche à droite pour naviguer →</a>
+                                    <a>← slide from left to right to navigate →</a>
+                                    <a>← slide de gauche à droite pour naviguer →</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    
+                        <div class="project_presentation_carousel">
+                            <video class="sync_thumbnail_preview" autoplay muted loop playsinline draggable="false" onclick="">
+                                <source data-src="../../assets/img/projects/project_010/media_1.webm" data-browser="others" type="video/webm">
+                                <source data-src="../../assets/img/projects/project_010/media_1.mp4" data-browser="safari" type="video/mov; codecs=hvc1">
+                            </video>
+                            <picture draggable="false" onclick="">
+                                <source data-src="../../assets/img/projects/project_010/media_2.webp" data-browser="others" type="image/webp">
+                                <img src="../../assets/img/projects/project_010/media_2.jpg" data-browser="safari">
+                            </picture>
+                            <picture draggable="false" onclick="">
+                                <source data-src="../../assets/img/projects/project_010/media_3.webp" data-browser="others" type="image/webp">
+                                <img src="../../assets/img/projects/project_010/media_3.jpg" data-browser="safari">
+                            </picture>
+                        </div>
+
+                        <div class="project_presentation_carousel_note">
+                            <div class="scrolling_text">
+
+                                <div class="scrolling_text_loop">
+                                    <a>rapid tap to see it in fullscreen/to minimize</a>
+                                    <a>clique rapide pour agrandir/minimiser l'image</a>
+                                    <a>rapid tap to see it in fullscreen/to minimize</a>
+                                    <a>clique rapide pour agrandir/minimiser l'image</a>
+                                    <a>rapid tap to see it in fullscreen/to minimize</a>
+                                    <a>clique rapide pour agrandir/minimiser l'image</a>
+                                </div>
+
+                                <div class="scrolling_text_loop">
+                                    <a>rapid tap to see it in fullscreen/to minimize</a>
+                                    <a>clique rapide pour agrandir/minimiser l'image</a>
+                                    <a>rapid tap to see it in fullscreen/to minimize</a>
+                                    <a>clique rapide pour agrandir/minimiser l'image</a>
+                                    <a>rapid tap to see it in fullscreen/to minimize</a>
+                                    <a>clique rapide pour agrandir/minimiser l'image</a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="page_content text" style="margin-top: 50px; margin-bottom: 100px;">
+                            <div class="info_container">
+                                <a class="info_container_link" href="https://youtu.be/ots88NbNU8c">https://youtu.be/ots88NbNU8c</a>
+                                <img class="info_container_icon" src="../../assets/img/audio_icon.svg" alt="" width="32" height="32">
+                                <span class="info_container_date">2024</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="page_content text">
+
+                <div class="tools_container" style="margin-bottom: 100px; width: 100%; overflow: hidden;">
+
+                    <div class="title small_title" style="color: var(--color1); margin-bottom: 15px;">
+                        <div class="scrolling_text">
+
+                            <div class="scrolling_text_loop">
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                            </div>
+
+                            <div class="scrolling_text_loop">
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                                <a>used tools</a><div style="width: 4rem;"></div>
+                                <a>outils employés</a><div style="width: 4rem;"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="scrolling_imgs_wrappper" style="color: var(--color2);">
+                        <div class="scrolling_imgs">
+
+                            <div class="scrolling_imgs_loop">
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                            </div>
+
+                            <div class="scrolling_imgs_loop">
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                                <div><img src="../../assets/img/tools/blender.svg"><a>Blender</a></div>
+                                <div><img src="../../assets/img/tools/after-effects.svg"><a>After-Effects</a></div>
+                                <div><img src="../../assets/img/tools/illustrator.svg"><a>Illustrator</a></div>
+                                <div><img src="../../assets/img/tools/fl_studio.svg"><a>FL Studio</a></div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="desc_container" style="color: var(--color2); margin-bottom: 150px;">
+
+                    <div class="bilingual_grid">
+
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_eng_slide_note">slide&nbsp;à&nbsp;droite&nbsp;pour&nbsp;lire&nbsp;en&nbsp;français&nbsp;→</div>
+                            <div class="language_container">
+                                <div class="scrolling_text">
+                                    
+                                    <div class="scrolling_text_loop">
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                    </div>
+
+                                    <div class="scrolling_text_loop">
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                        <a>English</a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div style="text-align: justify;">
+                                An animation created to promote my search for an internship during my first year of DNMADe. Entirely produced in After Effects, with a soundtrack composed and produced from scratch specifically for the project in FL Studio.
+                            </div>
+                        </div>
+
+                        <div class="bilingual_grid_container">
+                            <div class="bilingual_grid_fr_slide_note">←&nbsp;slide&nbsp;to&nbsp;the&nbsp;left&nbsp;to&nbsp;read&nbsp;in&nbsp;english</div>
+                            <div class="language_container">
+                                <div class="scrolling_text">
+                                    
+                                    <div class="scrolling_text_loop">
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                    </div>
+
+                                    <div class="scrolling_text_loop">
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                        <a>Français</a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div style="text-align: justify;">
+                                Animation faite pour promouvoir ma recherche de stage en première année de DNMADe. Entièrement réalisée dans After-Effects, avec une bande-son spécialement faite de A à Z dans FL Studio.
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="footer_title text hideable" id="scroll_to_footer" type="button">
+
+            <div class="scrolling_text">
+
+                <div class="scrolling_text_loop">
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    
+                </div>
+
+                <div class="scrolling_text_loop">
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                    <a>Contact</a>
+                </div>
+
+            </div>
+            
+        </button>
+
+        <footer>
+
+            <div class="footer_decoration text hideable" style="margin-top: 20px;">
+                <div class="scrolling_text">
+
+                    <div class="scrolling_text_loop">
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                    </div>
+
+                    <div class="scrolling_text_loop">
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                        <a>click it</a><div style="width: 2rem;"></div>
+                        <a>clique dessus</a><div style="width: 2rem;"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="page_content text" style="margin-bottom: 60px;">
+
+                <div class="contact_grid" style="margin-top: 60px; margin-bottom: 60px;">
+                    <div>
+                        <p><a href="https://www.instagram.com/milancavelier" target="_blank" id="link" style="color: var(--bgcolor1);">Instagram<br>@milancavelier</a></p>
+                        <p><a href="https://www.linkedin.com/in/milan-cavelier-23b65329b" target="_blank" id="link" style="color: var(--bgcolor1);">Linked-In<br>milan-cavelier-23b65329b</a></p>
+                    </div>
+                    <div>
+                        <p><a href="mailto:milan.cavelier.pro@proton.me" target="_blank" id="link" style="color: var(--bgcolor1);">E-Mail<br>milan.cavelier.pro@proton.me</a></p>
+                        <p><a href="tel:+33612816868" target="_blank" id="link" style="color: var(--bgcolor1);">Phone number<br>06 12 81 68 68</a></p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; font-weight: lighter; font-size: 80%;"><a href="https://github.com/MilanCavelier/portfolio" target="_blank" id="link" style="color: var(--bgcolor1);">Website source code / Code source du site web</a></div>
+
+            </div>
+
+        </footer>
+
+        <dialog class="lightbox">
+        <img src="" alt="">
+        </dialog>
+
+
+    </body>
+
+    <script src="../../assets/js/footer.js"></script>
+    <script src="../../assets/js/media_chooser.js" defer></script>
+    <script src="../../assets/js/bilingual_grid.js"></script>
+    <script src="../../assets/js/thumbnail.js" defer></script>
+    <script src="../../assets/js/project_presentation_carousel.js" defer></script>
+
+</html>
