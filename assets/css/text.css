@@ -1,5 +1,9 @@
+@font-face {
+    font-family: "Courier New";
+    src: url('../fonts/Courier\ New.ttf') format("truetype");
+}
 .title {
-    font-family: 'Courier New';
+    font-family: "Courier New";
     font-weight: bold;
     font-style: oblique;
     line-height: 120%;
@@ -104,7 +108,7 @@
     }
 }
 .text {
-    font-family: 'Courier New';
+    font-family: "Courier New";
     font-weight: normal;
     font-style: normal;
 
