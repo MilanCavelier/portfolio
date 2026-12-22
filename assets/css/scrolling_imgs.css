@@ -1,0 +1,44 @@
+.scrolling_imgs_wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+.scrolling_imgs {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: scrolling-loop 24s linear infinite;
+}
+.scrolling_imgs_loop {
+    display: flex;
+    flex-shrink: 0;
+}
+.scrolling_imgs_loop div {
+    display: grid;
+    margin-right: 20px;
+}
+.scrolling_imgs_loop div img {
+    width: auto;
+    height: 100px;
+    margin: auto;
+}
+.scrolling_imgs_loop div a {
+    display: flex;
+    margin: 0.5rem auto 0;
+}
+@media screen and (min-width: 1000px) {
+    .scrolling_imgs_loop div {
+        margin-right: 40px;
+    }
+    .scrolling_imgs_loop div img {
+        height: 170px;
+    }
+}
+@keyframes scrolling-loop {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scrolling_imgs {
+        animation: none;
+    }
+}

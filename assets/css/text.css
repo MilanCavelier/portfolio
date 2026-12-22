@@ -1,0 +1,135 @@
+.title {
+    font-family: 'Courier New';
+    font-weight: bold;
+    font-style: oblique;
+    line-height: 120%;
+    color: var(--color1);
+    overflow-wrap: normal;
+
+    font-size: 2.8rem;
+    letter-spacing: -3px;
+    word-spacing: -10px;
+    @media screen and (min-width: 1000px) {
+        font-size: 3rem;
+        letter-spacing: 0px;
+        word-spacing: 0px;
+    }
+    @media screen and (min-width: 2000px) {
+        font-size: 3.9rem;
+    }
+    @media screen and (min-width: 3000px) {
+        font-size: 6rem;
+    }
+}
+@font-face {
+    font-family: "IBM Plex";
+    src: url('../fonts/IBMPlexMono-SemiBold.ttf') format("truetype");
+}
+.main_title {
+    font-family: "IBM Plex";
+    font-style: normal;
+    line-height: 80%;
+
+    font-size: 3.2rem;
+    letter-spacing: -5px;
+    word-spacing: -6px;
+    @media screen and (min-width: 600px) {
+        font-size: 5rem;
+        letter-spacing: -8px;
+        word-spacing: -16px;
+    }
+    @media screen and (min-width: 1000px) {
+        font-size: 8rem;
+        letter-spacing: -10px;
+        word-spacing: 0px;
+    }
+    @media screen and (min-width: 3000px) {
+        font-size: 12rem;
+        letter-spacing: -14px;
+    }
+}
+.medium_title {
+    font-family: "IBM Plex";
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: -5px;
+
+    font-size: 2.8rem;
+    @media screen and (min-width: 1000px) {
+        font-size: 5rem;
+    }
+    @media screen and (min-width: 3000px) {
+        font-size: 8rem;
+    }
+}
+.small_title {
+    text-align: center;
+    font-weight: normal;
+
+    font-size: 2.7rem;
+    @media screen and (min-width: 1000px) {
+        font-size: 3rem;
+    }
+    @media screen and (min-width: 3000px) {
+        font-size: 5rem;
+    }
+}
+.xsmall_window_title {
+    font-style: normal;
+    font-weight: normal;
+
+    font-size: 2.7rem;
+    @media screen and (min-width: 1000px) {
+        font-size: 2.4rem;
+    }
+    @media screen and (min-width: 1300px) {
+        font-size: 3rem;
+    }
+    @media screen and (min-width: 3000px) {
+        font-size: 5rem;
+    }
+}
+.xsmall_window_text {
+    text-align: left;
+
+    font-size: 1.8rem;
+    letter-spacing: 5px;
+    @media screen and (min-width: 1000px) {
+        font-size: 1.8rem;
+        letter-spacing: -3px;
+    }
+    @media screen and (min-width: 3000px) {
+        font-size: 3rem;
+        letter-spacing: -3px;
+    }
+}
+.text {
+    font-family: 'Courier New';
+    font-weight: normal;
+    font-style: normal;
+
+    font-size: 1rem;
+    @media screen and (min-width: 2000px) {
+        font-size: 1.3rem;
+    }
+    @media screen and (min-width: 3000px) {
+        font-size: 1.45rem;
+    }
+}
+
+#text_shadow1 {
+    text-shadow: 
+    1px 0px var(--bgcolor1), 0px 0px var(--bgcolor1), -1px 0px var(--bgcolor1), -2px 0px var(--bgcolor1), -3px 0px var(--bgcolor1), -4px 0px var(--bgcolor1), -5px 0px var(--bgcolor1), 
+    1px 1px var(--bgcolor1), 0px 1px var(--bgcolor1), -1px 1px var(--bgcolor1), -2px 1px var(--bgcolor1), -3px 1px var(--bgcolor1), -4px 1px var(--bgcolor1), -5px 1px var(--bgcolor1), 
+    1px 2px var(--bgcolor1), 0px 2px var(--bgcolor1), -1px 2px var(--bgcolor1), -2px 2px var(--bgcolor1), -3px 2px var(--bgcolor1), -4px 2px var(--bgcolor1), -5px 2px var(--bgcolor1),
+    1px -1px var(--bgcolor1), 0px -1px var(--bgcolor1), -1px -1px var(--bgcolor1), -2px -1px var(--bgcolor1), -3px -1px var(--bgcolor1), -4px -1px var(--bgcolor1), -5px -1px var(--bgcolor1), 
+    1px -2px var(--bgcolor1), 0px -2px var(--bgcolor1), -1px -2px var(--bgcolor1), -2px -2px var(--bgcolor1), -3px -2px var(--bgcolor1), -4px -2px var(--bgcolor1), -5px -2px var(--bgcolor1);
+}
+#text_shadow2 {
+    text-shadow: 
+    1px 0px var(--color1), 0px 0px var(--color1), -1px 0px var(--color1),
+    1px 1px var(--color1), 0px 1px var(--color1), -1px 1px var(--color1),
+    1px 2px var(--color1), 0px 2px var(--color1), -1px 2px var(--color1),
+    1px -1px var(--color1), 0px -1px var(--color1), -1px -1px var(--color1),
+    1px -2px var(--color1), 0px -2px var(--color1), -1px -2px var(--color1);
+}

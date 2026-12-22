@@ -1,0 +1,32 @@
+.illustration_grid {
+    display: grid;
+    position: relative;
+    grid-template-rows: auto auto auto;
+    grid-template-columns: auto;
+    
+    margin-top: 180px;
+    @media screen and (min-width: 1000px) {
+        margin-top: 15px;
+    }
+}
+.illustration_grid img {
+    position: absolute;
+    top: 0;
+    aspect-ratio: 1;
+    
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(400px, 100%);
+    transform: translateY(-250px);
+    @media screen and (min-width: 1000px) {
+        left: 0;
+        right: auto;
+        margin-inline: 0;
+        width: 300px;
+        transform: translate(-150px, -100px);
+    }
+}
+.illustration_grid .bilingual_grid .bilingual_grid_container {
+    z-index: 1;
+}

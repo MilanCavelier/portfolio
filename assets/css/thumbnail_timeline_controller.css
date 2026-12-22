@@ -1,0 +1,24 @@
+.thumbnail_timeline_controller {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 4vh;
+    overflow: hidden;
+    z-index: 99;
+    background-color: var(--bgcolor2);
+    transform: translateY(-100%);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+body.hided .thumbnail_timeline_controller {
+    transform: translateY(0%);
+}
+
+.thumbnail_timeline_controller div {
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: var(--color1);
+    pointer-events: none;
+}

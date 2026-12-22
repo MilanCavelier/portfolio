@@ -1,0 +1,59 @@
+.project_presentation_carousel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 75%;
+    gap: 20px;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+}
+.project_presentation_carousel::-webkit-scrollbar { display: none; }
+.project_presentation_carousel picture img, .project_presentation_carousel video {
+    display: block;
+    width: 100%;
+    object-fit: contain;
+    scroll-snap-align: start;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.project_presentation_carousel.is-dragging {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    cursor: grabbing;
+}
+.project_presentation_carousel_note {
+    color: var(--color2);
+    overflow: hidden;
+}
+
+.lightbox {
+    position: fixed;
+    border: none;
+    outline: none;
+    padding: 0;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+}
+.lightbox::backdrop {
+    background: var(--bgcolor2);
+    width: 100%;
+    height: 100%;
+}
+.lightbox img, .lightbox video {
+    border: none;
+    display: block;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-out;
+}
+.lightbox img[hidden],
+.lightbox video[hidden] {
+    display: none;
+}
