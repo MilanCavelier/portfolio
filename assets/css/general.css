@@ -26,7 +26,7 @@ body {
 main {
     width: 100vw;
     box-sizing: border-box;
-    overflow-x: clip;
+    overflow-x: hidden;
     overflow-y: visible;
 }
 .page_content {
